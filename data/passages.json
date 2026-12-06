@@ -1,0 +1,48 @@
+[
+  {
+    "options": [
+      "anxious",
+      "opportunity",
+      "confident",
+      "achieved",
+      "tradition"
+    ],
+    "body": "Before the speech contest, Lily felt __1__. But her teacher told her it was a great __2__ to practise. She worked hard every day and became more __3__. In the end, she __4__ her goal.",
+    "answers": [
+      "anxious",
+      "opportunity",
+      "confident",
+      "achieved"
+    ],
+    "targets": [
+      "anxious",
+      "opportunity",
+      "confident",
+      "achieve"
+    ],
+    "source": "本任务书"
+  },
+  {
+    "options": [
+      "donated",
+      "recycle",
+      "generous",
+      "responsible",
+      "curious"
+    ],
+    "body": "Our class is __1__ for the school garden. We __2__ old bottles to make flower pots. A __3__ neighbour __4__ some seeds to us.",
+    "answers": [
+      "responsible",
+      "recycle",
+      "generous",
+      "donated"
+    ],
+    "targets": [
+      "responsible",
+      "recycle",
+      "generous",
+      "donate"
+    ],
+    "source": "本任务书"
+  }
+]

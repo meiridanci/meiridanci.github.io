@@ -1,0 +1,303 @@
+{
+  "real": [
+    {
+      "word": "know",
+      "meaning": "v. 知道",
+      "band": 0,
+      "frequency": 47
+    },
+    {
+      "word": "time",
+      "meaning": "n. 时间",
+      "band": 0,
+      "frequency": 50
+    },
+    {
+      "word": "year",
+      "meaning": "n. 年",
+      "band": 0,
+      "frequency": 54
+    },
+    {
+      "word": "think",
+      "meaning": "vt. 想",
+      "band": 0,
+      "frequency": 56
+    },
+    {
+      "word": "people",
+      "meaning": "n. 人",
+      "band": 0,
+      "frequency": 62
+    },
+    {
+      "word": "find",
+      "meaning": "vt. 发现",
+      "band": 0,
+      "frequency": 92
+    },
+    {
+      "word": "tell",
+      "meaning": "vt. 告诉",
+      "band": 0,
+      "frequency": 103
+    },
+    {
+      "word": "child",
+      "meaning": "n. 孩子",
+      "band": 0,
+      "frequency": 114
+    },
+    {
+      "word": "world",
+      "meaning": "n. 世界",
+      "band": 0,
+      "frequency": 123
+    },
+    {
+      "word": "school",
+      "meaning": "n. 学校",
+      "band": 0,
+      "frequency": 125
+    },
+    {
+      "word": "family",
+      "meaning": "n. 家庭",
+      "band": 0,
+      "frequency": 147
+    },
+    {
+      "word": "student",
+      "meaning": "n. 学生",
+      "band": 0,
+      "frequency": 157
+    },
+    {
+      "word": "system",
+      "meaning": "n. 系统",
+      "band": 1,
+      "frequency": 136
+    },
+    {
+      "word": "court",
+      "meaning": "n. 法院",
+      "band": 1,
+      "frequency": 254
+    },
+    {
+      "word": "political",
+      "meaning": "a. 政治的",
+      "band": 1,
+      "frequency": 277
+    },
+    {
+      "word": "authority",
+      "meaning": "n. 权力",
+      "band": 1,
+      "frequency": 285
+    },
+    {
+      "word": "minister",
+      "meaning": "n. 部长",
+      "band": 1,
+      "frequency": 294
+    },
+    {
+      "word": "rate",
+      "meaning": "n. 比率",
+      "band": 1,
+      "frequency": 297
+    },
+    {
+      "word": "likely",
+      "meaning": "a. 有可能的",
+      "band": 1,
+      "frequency": 422
+    },
+    {
+      "word": "staff",
+      "meaning": "n. 全体人员",
+      "band": 1,
+      "frequency": 423
+    },
+    {
+      "word": "department",
+      "meaning": "n. 部门",
+      "band": 1,
+      "frequency": 447
+    },
+    {
+      "word": "product",
+      "meaning": "n. 产品",
+      "band": 1,
+      "frequency": 451
+    },
+    {
+      "word": "contain",
+      "meaning": "vt. 包含",
+      "band": 1,
+      "frequency": 559
+    },
+    {
+      "word": "reduce",
+      "meaning": "vt. 减少",
+      "band": 1,
+      "frequency": 567
+    },
+    {
+      "word": "community",
+      "meaning": "n. 社区",
+      "band": 2,
+      "frequency": 296
+    },
+    {
+      "word": "economic",
+      "meaning": "a. 经济上的",
+      "band": 2,
+      "frequency": 402
+    },
+    {
+      "word": "federal",
+      "meaning": "a. 联邦的",
+      "band": 2,
+      "frequency": 493
+    },
+    {
+      "word": "image",
+      "meaning": "n. 影像",
+      "band": 2,
+      "frequency": 555
+    },
+    {
+      "word": "structure",
+      "meaning": "n. 结构",
+      "band": 2,
+      "frequency": 557
+    },
+    {
+      "word": "detail",
+      "meaning": "n. 细节",
+      "band": 2,
+      "frequency": 566
+    },
+    {
+      "word": "establish",
+      "meaning": "vt. 建立",
+      "band": 2,
+      "frequency": 576
+    },
+    {
+      "word": "property",
+      "meaning": "n. 财产",
+      "band": 2,
+      "frequency": 597
+    },
+    {
+      "word": "source",
+      "meaning": "n. 来源",
+      "band": 2,
+      "frequency": 597
+    },
+    {
+      "word": "financial",
+      "meaning": "a. 财政的",
+      "band": 2,
+      "frequency": 602
+    },
+    {
+      "word": "election",
+      "meaning": "n. 选举",
+      "band": 2,
+      "frequency": 638
+    },
+    {
+      "word": "behavior",
+      "meaning": "n. 行为",
+      "band": 2,
+      "frequency": 658
+    },
+    {
+      "word": "client",
+      "meaning": "n. 客户",
+      "band": 3,
+      "frequency": 907
+    },
+    {
+      "word": "context",
+      "meaning": "n. 上下文",
+      "band": 3,
+      "frequency": 1019
+    },
+    {
+      "word": "participant",
+      "meaning": "n. 参加者",
+      "band": 3,
+      "frequency": 1103
+    },
+    {
+      "word": "asset",
+      "meaning": "n. 资产",
+      "band": 3,
+      "frequency": 1498
+    },
+    {
+      "word": "module",
+      "meaning": "n. 组件",
+      "band": 3,
+      "frequency": 1606
+    },
+    {
+      "word": "analyst",
+      "meaning": "n. 分析者",
+      "band": 3,
+      "frequency": 1672
+    },
+    {
+      "word": "membership",
+      "meaning": "n. 会员的资格",
+      "band": 3,
+      "frequency": 1771
+    },
+    {
+      "word": "landscape",
+      "meaning": "n. 风景",
+      "band": 3,
+      "frequency": 1827
+    },
+    {
+      "word": "producer",
+      "meaning": "n. 生产者",
+      "band": 3,
+      "frequency": 1845
+    },
+    {
+      "word": "defendant",
+      "meaning": "n. 被告",
+      "band": 3,
+      "frequency": 1875
+    },
+    {
+      "word": "negotiation",
+      "meaning": "n. 谈判",
+      "band": 3,
+      "frequency": 1901
+    },
+    {
+      "word": "transaction",
+      "meaning": "n. 交易",
+      "band": 3,
+      "frequency": 2065
+    }
+  ],
+  "fake": [
+    "blortish",
+    "frandle",
+    "glimber",
+    "dremble",
+    "plaxen",
+    "quillage",
+    "tremplish",
+    "vorstead"
+  ],
+  "source": "ECDICT：词头、标签、释义、词频。本任务书：假词候选。"
+}
