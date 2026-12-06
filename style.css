@@ -49,3 +49,7 @@ body[data-page=study] footer{padding:8px 0 10px}
 }
 @media(max-width:620px){.card-identity{display:flex;flex-direction:column}.study-actions,.study-scroll{padding:12px}}
 
+
+#installAdvice:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px auto 0;width:min(1040px,calc(100% - 48px));background:var(--pale);color:var(--ink);padding:12px 18px;border:1px solid var(--line);border-radius:12px}
+#installAdvice button{white-space:nowrap}
+#cacheStatus button{margin-left:8px}

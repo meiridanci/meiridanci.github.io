@@ -6,8 +6,18 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(id,label,cls='',disabled=false)=>'<button data-act="'+esc(id)+'" class="'+cls+'" '+(disabled?'disabled':'')+'>'+esc(label)+'</button>';
 const primary=(id,label,off=false)=>btn(id,label,'primary',off);
-const fetchJSON=async path=>{const r=await fetch('./'+path);if(!r.ok)throw Error('词册加载失败');return r.json();};
-const [cfg,words,test,passages]=await Promise.all(['config.json','data/words.json','data/placement.json','data/passages.json'].map(fetchJSON));
+async function loadLessonData(){
+  const embedded=document.querySelector('#lessonData');
+  if(embedded)return JSON.parse(embedded.textContent);
+  // An older index.html may still be in the HTTP cache during a Pages rollout.
+  const paths=['config.json','data/words.json','data/placement.json','data/passages.json'];
+  return Promise.all(paths.map(async path=>{
+    const response=await fetch(path);
+    if(!response.ok)throw Error('词册加载失败');
+    return response.json();
+  }));
+}
+const [cfg,words,test,passages]=await loadLessonData();
 const book=Object.fromEntries(words.map(w=>[w.word,w]));
 const units=[...new Set(words.map(w=>w.unit))];
 const placement=Object.fromEntries(test.real.map(w=>[w.word,w]));
@@ -56,7 +66,29 @@ function phonetics(w){
 }
 function drawLink(w){return (!w.image||db.cards[w.word]?.errors>=3)?btn('draw','画一笔'):'';}
 const navNames={home:'今日',hard:'钉子户',weekly:'本周小结',settings:'设置'};
+const isIPad=/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isSafari=/Version\/.+Safari\//.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+const adviceKey='daily-words:home-advice:'+new URL('.',location.href).pathname;
+let adviceOffered=false,adviceClosed=false;
+function homeAdvice(){
+  const home=page==='welcome'||page==='home';
+  const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+  const banner=$('#installAdvice');
+  if(!banner)return;
+  if(!home&&adviceOffered)adviceClosed=true;
+  if(!isIPad||!isSafari||standalone||!home||adviceClosed){banner.hidden=true;return;}
+  if(!adviceOffered){
+    try{
+      if(localStorage.getItem(adviceKey)){banner.hidden=true;return;}
+      localStorage.setItem(adviceKey,'shown');
+    }catch{/* Keep the one-time flag in memory in storage-restricted sessions. */}
+    adviceOffered=true;
+  }
+  banner.hidden=false;
+}
+$('#dismissAdvice')?.addEventListener('click',()=>{adviceClosed=true;$('#installAdvice').hidden=true;});
 function render(){
+  homeAdvice();
   document.body.dataset.page=page;document.documentElement.dataset.theme=db.theme;$('#brand').textContent=cfg.name;document.title=cfg.name;
   $('#nav').innerHTML=Object.entries(navNames).filter(([k])=>db.baseline||k==='settings').map(([k,v])=>'<button data-act="nav-'+k+'" aria-current="'+(page===k)+'">'+v+'</button>').join('');
   let html='';
@@ -275,25 +307,9 @@ document.addEventListener('click',async e=>{
 });
 render();
 timing();
-const status=$('#cacheStatus');
-if('serviceWorker' in navigator){
-  let updating=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updating)location.reload();});
-  navigator.serviceWorker.getRegistration(new URL('./',location.href)).then(existing=>{
-    if(existing?.scope===new URL('./',location.href).href){
-      if(navigator.onLine)existing.update().catch(()=>{});
-      return existing;
-    }
-    return navigator.serviceWorker.register('./sw.js');
-  }).then(reg=>{
-    const ready=()=>{status.textContent='已可离线使用';status.classList.add('ready');};
-    const update=()=>{status.innerHTML=btn('update','有新版本，点此更新');status.querySelector('button').onclick=()=>{updating=true;reg.waiting?.postMessage('activate');};};
-    navigator.serviceWorker.ready.then(()=>reg.waiting?update():ready());
-    if(reg.waiting)update();
-    const watch=()=>{const sw=reg.installing;if(sw)sw.addEventListener('statechange',()=>{
-      if(sw.state==='installed'&&navigator.serviceWorker.controller)update();
-      if(sw.state==='redundant'&&!navigator.serviceWorker.controller)status.textContent='离线资源准备失败，请联网刷新';
-    });};reg.addEventListener('updatefound',watch);watch();
-  }).catch(()=>{status.textContent='离线功能需要 HTTPS 或本机预览地址';});
-}else status.textContent='离线功能需要 HTTPS 或本机预览地址';
-
+// Start offline preparation after the learning controls are available.
+import('./offline.mjs').catch(()=>{
+  const status=$('#cacheStatus');
+  status.textContent='网络不稳，离线准备未启动。 ';
+  const retry=document.createElement('button');retry.textContent='重试';retry.onclick=()=>location.reload();status.append(retry);
+});
